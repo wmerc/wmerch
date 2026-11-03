@@ -103,19 +103,6 @@ export const toPx = (size: number, inset = 0.9) => {
 
 export const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 
-/** Default monochrome style with colored accent rings. */
-export function classicStyle(c: { thread: string; a: string; b: string }) {
-	const accentColor = new Map<number, string>();
-	return (s: Strand): StrandStyle => {
-		if (s.ring < 0) return { stroke: c.thread, alpha: 0.16, width: 0.75 };
-		if (s.accent) {
-			if (!accentColor.has(s.ring)) accentColor.set(s.ring, accentColor.size % 2 ? c.b : c.a);
-			return { stroke: accentColor.get(s.ring)!, alpha: 0.95, width: 1.4 };
-		}
-		return { stroke: c.thread, alpha: 0.7, width: 1 };
-	};
-}
-
 /** Weave-in timing: warp first, then ring by ring outward. */
 export const weaveFrac = (t: number, rings: number) => (s: Strand) =>
 	s.ring < 0 ? ease(t * 2.5) : ease(t * (rings + 2) - s.ring - 0.5);

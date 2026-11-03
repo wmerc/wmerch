@@ -99,6 +99,3 @@ export function weave(seed: number, { spokes = 48, rings = 7, accents = 2 } = {}
 
 export const toPath = (pts: Pt[], scale = 1) =>
 	pts.map((p, i) => `${i ? 'L' : 'M'}${(p[0] * scale).toFixed(2)} ${(p[1] * scale).toFixed(2)}`).join('');
-
-export const describeRule = (r: RingRule) =>
-	`${r.kind[0].toUpperCase()}${r.kind.slice(1)}, every ${r.step === 1 ? 'thread' : r.step === 2 ? 'second thread' : `${r.step}th thread`}`;
