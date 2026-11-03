@@ -1,0 +1,85 @@
+---
+// A unique ñandutí for any string (an experiment's name, say). Static SVG;
+// threads weave in when scrolled into view, accents take color on hover.
+import { weave, seedFrom, toPath } from '../../lib/nanduti';
+
+interface Props {
+	seed: string;
+	rings?: number;
+	spokes?: number;
+	class?: string;
+}
+const { seed, rings = 5, spokes = 32, class: cls } = Astro.props;
+const lace = weave(seedFrom(seed), { spokes, rings, accents: 1 });
+---
+
+<svg class:list={['lace', cls]} viewBox="-50 -50 100 100" aria-hidden="true">
+	<g class="spin">
+		{lace.warp.map((w) => <path class="warp" d={toPath(w.pts, 50)} />)}
+		{
+			lace.rings.map((s) => (
+				<path class:list={['thread', s.accent && 'accent']} d={toPath(s.pts, 50)} pathLength="1" style={`--d:${s.ring * 90}ms`} />
+			))
+		}
+		<circle r="1.6" class="knot" />
+	</g>
+</svg>
+
+<style>
+	.lace {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+	.spin {
+		transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	path {
+		fill: none;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		vector-effect: non-scaling-stroke;
+	}
+	.warp {
+		stroke: var(--thread);
+		stroke-opacity: 0.18;
+		stroke-width: 0.6;
+	}
+	.thread {
+		stroke: var(--thread);
+		stroke-width: 1;
+		stroke-opacity: 0.75;
+		transition: stroke 0.4s, stroke-opacity 0.4s;
+	}
+	.knot {
+		fill: var(--thread);
+	}
+
+	/* weave in on first view (class set by the page's observer) */
+	:global(.js) .thread {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+	}
+	:global(.js .woven) .thread {
+		stroke-dashoffset: 0;
+		transition: stroke-dashoffset 1.1s cubic-bezier(0.6, 0, 0.2, 1) var(--d), stroke 0.4s, stroke-opacity 0.4s;
+	}
+
+	/* hover: the lace turns a little and its accent thread takes color */
+	:global(.lace-host:hover) .spin,
+	:global(.lace-host:focus-visible) .spin {
+		transform: rotate(30deg);
+	}
+	:global(.lace-host:hover) .accent,
+	:global(.lace-host:focus-visible) .accent {
+		stroke: var(--accent-a);
+		stroke-opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.spin { transition: none; }
+		:global(.lace-host:hover) .spin { transform: none; }
+		:global(.js) .thread { stroke-dasharray: none; }
+	}
+</style>

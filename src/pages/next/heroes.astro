@@ -1,0 +1,135 @@
+---
+// The six headline + ñandutí concepts, built for real, to compare side by side.
+import '@fontsource-variable/funnel-display';
+import '@fontsource-variable/funnel-sans';
+import '../../styles/next.css';
+import Exploded from '../../components/hero/Exploded.svelte';
+import Tiles from '../../components/hero/Tiles.svelte';
+import StructureFirst from '../../components/hero/StructureFirst.svelte';
+import Family from '../../components/hero/Family.svelte';
+import Plotter from '../../components/hero/Plotter.svelte';
+import Specimen from '../../components/hero/Specimen.svelte';
+import { gn } from '../../data/next';
+
+const greeting = `${gn.hello}! I'm Will.`;
+const heroes = [
+	{ id: 'exploded', name: 'Exploded view', headline: 'Intricate systems from simple parts.', try: 'Scroll. The layers settle into one lace.' },
+	{ id: 'tiles', name: 'Piece by piece', headline: 'Built piece by piece.', try: 'Watch the pieces land, then place the last few.' },
+	{ id: 'structure', name: 'Structure first', headline: 'Structure first. Then the details.', try: 'Wait, or point at an empty ring to fill it.' },
+	{ id: 'family', name: 'One system, many patterns', headline: 'One set of rules, a whole family of patterns.', try: 'Point at any lace.' },
+	{ id: 'plotter', name: 'One line at a time', headline: 'Intricate work, one line at a time.', try: 'Just watch. Leave and come back; it remembers.' },
+	{ id: 'specimen', name: 'Annotated specimen', headline: 'Every detail follows a rule.', try: 'Point at a note, or at a ring.' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="robots" content="noindex" />
+		<title>Hero comparison</title>
+		<link rel="icon" href="/favicon.ico" />
+	</head>
+	<body>
+		<header class="intro wrap">
+			<p><a href="/next">← /next</a> · <a href="/next/concepts">Concept board</a></p>
+			<h1 class="page-title">Six heroes, built</h1>
+			<p class="lede">The concept board, made real. Each one is the actual hero: headline and lace working together.</p>
+		</header>
+		<nav class="jump" aria-label="Heroes">
+			<div class="wrap">{heroes.map((h, i) => <a href={`#${h.id}`}>{i + 1}. {h.name}</a>)}</div>
+		</nav>
+
+		{
+			heroes.map((h, i) => (
+				<section id={h.id} class="option" aria-label={h.name}>
+					<div class="option-head wrap">
+						<p>
+							<span class="num">{i + 1}</span> {h.name}
+						</p>
+						<p class="try">{h.try}</p>
+					</div>
+					{h.id === 'exploded' ? (
+						<Exploded client:visible greeting={greeting} headline={h.headline} />
+					) : (
+						<div class:list={['hero', 'wrap', h.id === 'specimen' && 'wide']}>
+							<div>
+								<p class="greet">{greeting}</p>
+								<p class="h1">{h.headline}</p>
+							</div>
+							<div class="art">
+								{h.id === 'tiles' && <Tiles client:visible />}
+								{h.id === 'structure' && <StructureFirst client:visible />}
+								{h.id === 'family' && <Family client:visible />}
+								{h.id === 'plotter' && <Plotter client:visible />}
+								{h.id === 'specimen' && <Specimen client:visible />}
+							</div>
+						</div>
+					)}
+				</section>
+			))
+		}
+	</body>
+</html>
+
+<style is:global>
+	.greet { margin: 0 0 18px; font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); }
+	.h1 {
+		margin: 0;
+		font: 500 clamp(40px, 5.6vw, 84px)/0.96 var(--display);
+		letter-spacing: -0.045em;
+		text-wrap: balance;
+	}
+</style>
+
+<style>
+	.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+	.intro { padding-block: 40px 20px; }
+	.intro a { color: var(--muted); font-size: 15px; text-decoration: none; }
+	.intro a:hover { color: var(--ink); }
+	.page-title { margin: 24px 0 8px; font: 500 clamp(32px, 4vw, 48px)/1 var(--display); letter-spacing: -0.03em; }
+	.lede { margin: 0; max-width: 56ch; color: var(--muted); }
+
+	.jump {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		padding-block: 10px;
+		background: color-mix(in srgb, var(--ground) 88%, transparent);
+		backdrop-filter: blur(8px);
+	}
+	.jump .wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+	.jump a {
+		padding: 6px 12px;
+		border: 1px solid var(--line);
+		border-radius: 99px;
+		color: var(--ink);
+		font-size: 14px;
+		text-decoration: none;
+	}
+	.jump a:hover { border-color: var(--ink); }
+
+	.option { border-top: 1px solid var(--line); padding-top: 28px; scroll-margin-top: 56px; }
+	.option-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+	.option-head p { margin: 0; font-size: 15px; color: var(--muted); }
+	.option-head .try { color: var(--ink); font-weight: 500; }
+	.num { color: var(--accent-a); margin-right: 4px; }
+
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		align-items: center;
+		gap: clamp(24px, 4vw, 64px);
+		min-height: 88svh;
+		padding-block: 24px 64px;
+	}
+	.hero.wide { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); }
+	.art { width: 100%; max-width: 620px; justify-self: center; }
+	.wide .art { max-width: 760px; }
+
+	@media (max-width: 860px) {
+		.hero, .hero.wide { grid-template-columns: 1fr; min-height: 0; }
+		.art { max-width: 460px; }
+	}
+</style>

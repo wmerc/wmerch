@@ -1,0 +1,140 @@
+---
+// Concept board: headline + ñandutí pairings. Still frames; motion described.
+import '@fontsource-variable/funnel-display';
+import '@fontsource-variable/funnel-sans';
+import '../../styles/next.css';
+import ConceptFrame from '../../components/lab/ConceptFrame.svelte';
+
+const concepts = [
+	{
+		kind: 'exploded',
+		name: 'Exploded view',
+		headline: 'Intricate systems from simple parts.',
+		alt: 'Every intricate thing is a stack of simple ones.',
+		motion: 'The rings start lifted apart into layers, like an exploded product drawing. As you scroll they settle onto each other and become one flat lace.',
+		why: 'It shows how you think: take a system apart into layers, understand each one, put it back together. Engineers and PMs will recognize it as a teardown.',
+	},
+	{
+		kind: 'tiles',
+		name: 'Piece by piece',
+		headline: 'Built piece by piece.',
+		alt: 'I design one piece at a time, so the whole thing fits.',
+		motion: 'The lace is cut into a grid of tiles that drop into place one at a time. The last few wait for you to place them.',
+		why: 'The gutters make it read as a layout grid or a component library, which is the design-system story without saying "design system."',
+	},
+	{
+		kind: 'structure',
+		name: 'Structure first',
+		headline: 'Structure first. Then the details.',
+		alt: 'I start with the structure.',
+		motion: 'Only the threads and guide circles are drawn. Rings fill in slowly, one at a time, or when you point at an empty guide.',
+		why: 'It states your process as a priority, which is how Senior and Principal designers are judged. The unfinished lace is confident rather than decorative.',
+	},
+	{
+		kind: 'family',
+		name: 'One system, many patterns',
+		headline: 'One set of rules, a whole family of patterns.',
+		alt: 'Good systems make good patterns easy.',
+		motion: 'A quiet grid of laces made from the same rules. Point at one and it takes color and shows the rules it shares with the rest.',
+		why: 'It’s the closest picture of what a design system does. It also links straight to the Playground, where every experiment already gets its own lace.',
+		aspect: 4 / 3,
+	},
+	{
+		kind: 'plotter',
+		name: 'One line at a time',
+		headline: 'Intricate work, one line at a time.',
+		alt: 'Patient work adds up.',
+		motion: 'A pen slowly draws the lace as one continuous line, like a pen plotter. It never finishes while you watch, and it picks up where it left off when you come back.',
+		why: 'It’s about patience and process, and it asks nothing of the visitor. The most ambient option.',
+	},
+	{
+		kind: 'specimen',
+		name: 'Annotated specimen',
+		headline: 'Every detail follows a rule.',
+		alt: 'Nothing here is decoration.',
+		motion: 'The lace weaves in, then leader lines draw out to notes naming its rules. Point at a note to trace its ring.',
+		why: 'It reads like a spec or a redline, a document engineers already trust. It says that every choice was deliberate.',
+		aspect: 1.65,
+	},
+] as const;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="robots" content="noindex" />
+		<title>Hero concepts</title>
+		<link rel="icon" href="/favicon.ico" />
+	</head>
+	<body>
+		<header class="intro wrap">
+			<p><a href="/next">← Back to /next</a> · <a href="/next/lab">Lace lab</a></p>
+			<h1>Headline and lace, together</h1>
+			<p class="lede">
+				Six pairings where the headline makes a claim and the lace shows it. These are still frames; the
+				motion is described under each. Pick one or two and I'll build them properly.
+			</p>
+		</header>
+
+		{
+			concepts.map((c, i) => (
+				<section class="concept wrap" aria-labelledby={`c${i}`}>
+					<div class="text">
+						<p class="label">
+							<span class="num">{i + 1}</span> {c.name}
+						</p>
+						<h2 id={`c${i}`}>{c.headline}</h2>
+						<p class="alt">Or: “{c.alt}”</p>
+						<dl>
+							<dt>How it moves</dt>
+							<dd>{c.motion}</dd>
+							<dt>Why it fits</dt>
+							<dd>{c.why}</dd>
+						</dl>
+					</div>
+					<div class="frame">
+						<ConceptFrame client:visible kind={c.kind} aspect={'aspect' in c ? c.aspect : 1} />
+					</div>
+				</section>
+			))
+		}
+	</body>
+</html>
+
+<style>
+	.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+	.intro { padding-block: 40px 32px; }
+	.intro a { color: var(--muted); font-size: 15px; text-decoration: none; }
+	.intro a:hover { color: var(--ink); }
+	h1 { margin: 24px 0 8px; font: 500 clamp(32px, 4vw, 48px)/1 var(--display); letter-spacing: -0.03em; }
+	.lede { margin: 0; max-width: 56ch; color: var(--muted); }
+
+	.concept {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: clamp(24px, 5vw, 72px);
+		align-items: center;
+		padding-block: 56px;
+		border-top: 1px solid var(--line);
+	}
+	.label { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+	.num { color: var(--accent-a); margin-right: 4px; }
+	h2 {
+		margin: 0;
+		font: 500 clamp(40px, 5vw, 72px)/0.98 var(--display);
+		letter-spacing: -0.04em;
+		text-wrap: balance;
+	}
+	.alt { margin: 16px 0 0; color: var(--muted); font-size: 17px; }
+	dl { margin: 28px 0 0; display: grid; gap: 4px; font-size: 15px; max-width: 48ch; }
+	dt { font-weight: 600; margin-top: 10px; }
+	dd { margin: 0; color: var(--muted); }
+	.frame { width: 100%; max-width: 520px; justify-self: center; }
+
+	@media (max-width: 860px) {
+		.concept { grid-template-columns: 1fr; }
+		.frame { order: -1; max-width: 420px; }
+	}
+</style>

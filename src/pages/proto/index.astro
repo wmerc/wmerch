@@ -1,0 +1,127 @@
+---
+// v2 prototype: card deck + ñandutí + notifications + wave launcher.
+// Standalone page so the live site keeps building while we iterate.
+import '@fontsource-variable/figtree';
+import StatusBar from '../../components/v2/StatusBar.svelte';
+import CardDeck from '../../components/v2/CardDeck.svelte';
+import Launcher from '../../components/v2/Launcher.svelte';
+import Nanduti from '../../components/v2/Nanduti.svelte';
+import { cards, experiments, notifications } from '../../data/v2';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="robots" content="noindex" />
+		<title>Will Merchan · prototype</title>
+		<link rel="icon" href="/favicon.ico" />
+	</head>
+	<body>
+		<StatusBar client:load notes={notifications} />
+
+		<div class="lace" aria-hidden="true">
+			<Nanduti client:load />
+		</div>
+
+		<main>
+			<header class="hello">
+				<p class="greet" lang="gn">Mba'éichapa</p>
+				<h1>I'm Will. I design at Amazon, and I build small AI experiments on the side.</h1>
+			</header>
+
+			<section aria-label="Work">
+				<CardDeck client:load cards={cards} />
+				<p class="hint">Drag to shuffle · flick up to send a card to the back · tap to open</p>
+			</section>
+		</main>
+
+		<Launcher client:load experiments={experiments} />
+	</body>
+</html>
+
+<style is:global>
+	*, *::before, *::after { box-sizing: border-box; }
+	html { color-scheme: light; }
+	body::before {
+		/* fine grain so the dark ground reads as a material, not a flat fill */
+		content: '';
+		position: fixed;
+		inset: 0;
+		background: url('/noisy.png');
+		mix-blend-mode: multiply;
+		opacity: 0.5;
+		pointer-events: none;
+	}
+	body {
+		margin: 0;
+		min-height: 100svh;
+		font-family: 'Figtree Variable', system-ui, sans-serif;
+		color: #3a2f25;
+		/* warm cotton weave: two hairline thread grids over a soft vignette */
+		background:
+			repeating-linear-gradient(0deg, rgba(110, 80, 40, 0.045) 0 1px, transparent 1px 3px),
+			repeating-linear-gradient(90deg, rgba(110, 80, 40, 0.045) 0 1px, transparent 1px 3px),
+			radial-gradient(ellipse 85% 70% at 50% 45%, #faf4e8 0%, #efe5d3 65%, #e4d7c0 100%) fixed;
+		background-color: #efe5d3;
+		overflow: hidden;
+		-webkit-font-smoothing: antialiased;
+	}
+</style>
+
+<style>
+	.lace {
+		position: fixed;
+		left: 50%;
+		top: 58%;
+		width: min(1000px, 160vw);
+		aspect-ratio: 1;
+		translate: -50% -50%;
+		opacity: 0.85;
+		pointer-events: none;
+		mask-image: radial-gradient(circle, #000 45%, transparent 72%);
+	}
+	main {
+		position: relative;
+		min-height: 100svh;
+		display: grid;
+		align-content: center;
+		gap: 12px;
+		padding: 48px 0 120px;
+	}
+	.hello {
+		text-align: center;
+		padding: 0 24px;
+		max-width: 640px;
+		margin: 0 auto;
+	}
+	.greet {
+		margin: 0;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: #b4532a;
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+	}
+	h1 {
+		margin: 8px 0 0;
+		font-size: clamp(20px, 2.6vw, 26px);
+		font-weight: 300;
+		line-height: 1.35;
+		text-wrap: balance;
+		/* letterpress, early-iOS style */
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+	}
+	.hint {
+		margin: 10px 0 0;
+		text-align: center;
+		font-size: 12px;
+		color: rgba(90, 65, 40, 0.55);
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+	}
+	@media (max-height: 760px) {
+		.hello h1 { font-size: 18px; }
+	}
+</style>
