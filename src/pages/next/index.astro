@@ -69,6 +69,16 @@ const year = new Date().getFullYear();
 											</span>
 											<span class="title">{w.title}</span>
 											<span class="summary">{w.summary}</span>
+											<span class="thumb" aria-hidden="true">
+												{w.image ? (
+													<img src={w.image} alt="" loading="lazy" />
+												) : (
+													<span class="thumb-sealed lace-host">
+														<span class="thumb-lace"><LaceMark seed={w.id} rings={6} /></span>
+														Screens shared on request
+													</span>
+												)}
+											</span>
 										</span>
 									</a>
 								</li>
@@ -225,7 +235,7 @@ const year = new Date().getFullYear();
 	h1 {
 		max-width: 17ch;
 		margin: 0;
-		font: 500 clamp(40px, 5.4vw, 80px)/1 var(--display);
+		font: 500 clamp(40px, 7vw, 80px)/1 var(--display);
 		letter-spacing: -0.045em;
 		text-wrap: balance;
 	}
@@ -351,11 +361,12 @@ const year = new Date().getFullYear();
 
 	/* ---- footer ---- */
 	.site-foot {
-		padding-block: 64px 40px;
-		border-top: 1px solid var(--line);
+		padding-block: 0 40px;
 	}
 	.thanks {
 		margin: 0 0 20px;
+		padding-top: 64px;
+		border-top: 1px solid var(--line);
 		font: 500 clamp(28px, 3vw, 36px)/1.1 var(--display);
 		letter-spacing: -0.025em;
 	}
@@ -366,16 +377,63 @@ const year = new Date().getFullYear();
 	.mail { color: var(--ink); }
 
 	/* ---- small screens ---- */
+	.thumb { display: none; }
+
 	@media (max-width: 860px) {
-		.bg-art { right: -45vw; width: 110vw; }
+		/* the lace becomes a dome peeking up under the text; a tap plucks it */
+		.hero { padding-bottom: min(62vw, 420px); }
+		.bg-art {
+			top: auto;
+			bottom: 0;
+			right: auto;
+			left: 50%;
+			width: min(120vw, 820px);
+			translate: -50% 50%;
+			/* fade out before the band ends, as well as at the rim */
+			mask-image: radial-gradient(closest-side, #000 55%, transparent 100%), linear-gradient(#000 25%, transparent 48%);
+			mask-composite: intersect;
+		}
 		.work-grid { grid-template-columns: 1fr; }
 		.preview { display: none; }
+		.thumb {
+			display: block;
+			margin-top: 14px;
+			aspect-ratio: 16 / 10;
+			border-radius: 10px;
+			overflow: hidden;
+			background: #ececE6;
+		}
+		.thumb img { width: 100%; height: 100%; object-fit: cover; }
+		.thumb-sealed {
+			height: 100%;
+			display: grid;
+			place-content: center;
+			justify-items: center;
+			gap: 10px;
+			font-size: 13px;
+			color: var(--muted);
+		}
+		.thumb-lace { width: 96px; }
 		.about { grid-template-columns: 1fr; }
 	}
 	@media (max-width: 560px) {
-		nav a:not([href^='mailto']) { display: none; }
+		/* name on its own row, all four links below it with real tap targets */
+		.site { flex-wrap: wrap; row-gap: 8px; padding-block: 16px 8px; }
+		nav { width: 100%; gap: 4px; margin-left: -10px; }
+		nav a { padding: 10px; }
 		.row { grid-template-columns: 1fr; gap: 6px; }
 		.years { grid-column: 1 / -1; padding: 0; }
+		/* playground: compact rows so 20+ experiments stay scannable */
+		.tiles { grid-template-columns: 1fr; gap: 10px; }
+		.tile {
+			grid-template-columns: 56px minmax(0, 1fr);
+			column-gap: 16px;
+			row-gap: 2px;
+			align-content: center;
+			padding: 14px 16px;
+		}
+		.tile-lace { grid-row: 1 / span 2; width: 56px; margin: 0; align-self: center; }
+		.tile-name { font-size: 17px; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.title, .shot { transition: none; }
