@@ -75,15 +75,26 @@ export const work: Work[] = [
 	},
 ];
 
-export type Experiment = { name: string; tagline: string; href: string };
+export type Experiment = {
+	name: string;
+	tagline: string;
+	href: string;
+	image?: string; // a screenshot; without one the tile shows the project's generated lace
+	placeholder?: boolean;
+};
 
-// Placeholders: 5–7 today, expect 20+.
+// Expect 20+ over time. Placeholders show in dev only (see the Playground section).
 export const experiments: Experiment[] = [
-	{ name: 'Experiment one', tagline: 'One-line description of what it does', href: '#' },
-	{ name: 'Experiment two', tagline: 'One-line description of what it does', href: '#' },
-	{ name: 'Experiment three', tagline: 'One-line description of what it does', href: '#' },
-	{ name: 'Experiment four', tagline: 'One-line description of what it does', href: '#' },
-	{ name: 'Experiment five', tagline: 'One-line description of what it does', href: '#' },
-	{ name: 'Experiment six', tagline: 'One-line description of what it does', href: '#' },
-	{ name: 'Experiment seven', tagline: 'One-line description of what it does', href: '#' },
+	{
+		name: 'LoopLab',
+		tagline: 'A multiplayer step sequencer in your browser',
+		href: 'https://looplab.wmerch.com/',
+		image: '/playground/looplab.jpg',
+	},
+	{ name: 'Experiment two', tagline: 'One-line description of what it does', href: '#', placeholder: true },
+	{ name: 'Experiment three', tagline: 'One-line description of what it does', href: '#', placeholder: true },
+	{ name: 'Experiment four', tagline: 'One-line description of what it does', href: '#', placeholder: true },
+	{ name: 'Experiment five', tagline: 'One-line description of what it does', href: '#', placeholder: true },
+	{ name: 'Experiment six', tagline: 'One-line description of what it does', href: '#', placeholder: true },
+	{ name: 'Experiment seven', tagline: 'One-line description of what it does', href: '#', placeholder: true },
 ];
