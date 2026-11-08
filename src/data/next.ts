@@ -34,8 +34,7 @@ export const work: Work[] = [
 		title: 'Supply Chain Services',
 		summary: 'Launching a new logistics product: information architecture, research into how customers picture their supply chain, and go-to-market features.',
 		years: 'Now',
-		href: '#', // TODO: password-protected case study
-		locked: true,
+		href: '/next/work/amazon', // ongoing work: described in words, no screens
 	},
 	{
 		id: 'new-visions',
