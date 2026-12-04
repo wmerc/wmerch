@@ -79,10 +79,9 @@ export type Experiment = {
 	tagline: string;
 	href: string;
 	image?: string; // a screenshot; without one the tile shows the project's generated lace
-	placeholder?: boolean;
 };
 
-// Expect 20+ over time. Placeholders show in dev only (see the Playground section).
+// Expect 20+ over time. A "More soon" tile closes out the grid.
 export const experiments: Experiment[] = [
 	{
 		name: 'LoopLab',
@@ -90,10 +89,4 @@ export const experiments: Experiment[] = [
 		href: 'https://looplab.wmerch.com/',
 		image: '/playground/looplab.jpg',
 	},
-	{ name: 'Experiment two', tagline: 'One-line description of what it does', href: '#', placeholder: true },
-	{ name: 'Experiment three', tagline: 'One-line description of what it does', href: '#', placeholder: true },
-	{ name: 'Experiment four', tagline: 'One-line description of what it does', href: '#', placeholder: true },
-	{ name: 'Experiment five', tagline: 'One-line description of what it does', href: '#', placeholder: true },
-	{ name: 'Experiment six', tagline: 'One-line description of what it does', href: '#', placeholder: true },
-	{ name: 'Experiment seven', tagline: 'One-line description of what it does', href: '#', placeholder: true },
 ];

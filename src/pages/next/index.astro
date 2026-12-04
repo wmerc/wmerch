@@ -6,8 +6,6 @@ import LaceMark from '../../components/next/LaceMark.astro';
 import HeroDye from '../../components/next/HeroDye.svelte';
 import { gn, work, experiments } from '../../data/next';
 
-// placeholder experiments are for laying out the grid locally; never ship them
-const shownExperiments = experiments.filter((x) => import.meta.env.DEV || !x.placeholder);
 const external = (href: string) => /^https?:\/\//.test(href);
 ---
 
@@ -86,7 +84,7 @@ const external = (href: string) => /^https?:\/\//.test(href);
 				</div>
 				<ul class="tiles" role="list">
 					{
-						shownExperiments.map((x) => (
+						experiments.map((x) => (
 							<li>
 								<a class="tile lace-host" href={x.href} {...(external(x.href) && { target: '_blank', rel: 'noopener' })}>
 									<span class:list={['tile-media', x.image && 'has-shot']}>
@@ -99,6 +97,15 @@ const external = (href: string) => /^https?:\/\//.test(href);
 							</li>
 						))
 					}
+					<li>
+						<div class="tile tile-soon">
+							<span class="tile-media">
+								<span class="tile-lace"><LaceMark seed="more soon" rings={1} /></span>
+							</span>
+							<span class="tile-name">More soon</span>
+							<span class="tile-tag">The next one is in progress.</span>
+						</div>
+					</li>
 				</ul>
 			</section>
 
@@ -106,13 +113,14 @@ const external = (href: string) => /^https?:\/\//.test(href);
 				<h2 id="about-h" class="section-title">About</h2>
 				<div class="about-copy">
 					<p>
-						I've been designing products for over a decade, mostly ones that are complicated before they're
-						anything else: school data for New York City teachers, satellite monitoring for land managers,
-						AI customer support, and now logistics at Amazon.
+						I've been designing software for over a decade. Most of it has been for people who work with a lot
+						of data: teachers in New York City public schools, land managers using satellite imagery, customer
+						support teams using AI, and now logistics at Amazon.
 					</p>
 					<p>
-						The work I'm good at is research, information architecture, data visualization, accessibility and
-						prototyping. I do my best work sitting close to engineers and product managers.
+						I usually start by talking to the people who'll use the product. From there I test ideas early with
+						prototypes I build with AI, and work alongside engineers and product partners, checking back with
+						users as we go.
 					</p>
 				</div>
 			</section>
@@ -310,6 +318,10 @@ const external = (href: string) => /^https?:\/\//.test(href);
 	@media (hover: none) {
 		.has-shot .tile-lace { display: none; }
 	}
+	/* an unfinished tile: dashed edge, a lace with only its first ring woven */
+	.tile-soon { border-style: dashed; background: transparent; }
+	.tile-soon .tile-media { background: transparent; }
+	.tile-soon .tile-lace { opacity: 0.55; }
 	.tile-name,
 	.tile-tag { padding-inline: 10px; }
 	.tile-name { font: 500 19px/1.2 var(--display); letter-spacing: -0.015em; }
