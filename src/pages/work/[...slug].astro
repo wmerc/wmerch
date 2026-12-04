@@ -1,20 +1,109 @@
 ---
-import { type CollectionEntry, getCollection, render } from "astro:content";
-import ProjectPost from "../../layouts/ProjectPost.astro";
+// Older case studies, written in Markdown under src/content/project.
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
-  const projects = await getCollection("project", ({ data }) => !data.draft);
-  return projects.map((project) => ({
-    params: { slug: project.id },
-    props: project,
-  }));
+	const projects = await getCollection('project', ({ data }) => !data.draft);
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: project,
+	}));
 }
-type Props = CollectionEntry<"project">;
+type Props = CollectionEntry<'project'>;
 
-const project = Astro.props;
-const { Content } = await render(project);
+const { data } = Astro.props;
+const { Content } = await render(Astro.props);
+const hasCover = data.cover && data.cover !== '#';
 ---
 
-<ProjectPost {...project.data}>
-  <Content />
-</ProjectPost>
+<Layout title={`${data.title}, Will Merchan`} description={data.description} image={hasCover ? data.cover : undefined}>
+	<main class="case wrap">
+		<header class="intro">
+			<p class="where">{data.company} · {data.date.getFullYear()}</p>
+			<h1>{data.title}</h1>
+			<p class="lede">{data.description}</p>
+		</header>
+
+		{hasCover && <img class="cover" src={data.cover} alt="" width="1200" height="600" />}
+
+		<article class="prose">
+			<Content />
+		</article>
+
+		<a class="back end" href="/#work">Back to all work</a>
+	</main>
+</Layout>
+
+<style>
+	.case { padding-block: clamp(24px, 6vh, 64px) 96px; }
+
+	.back {
+		font-size: 15px;
+		color: var(--muted);
+		text-decoration: none;
+	}
+	.back:hover { color: var(--ink); }
+	.end { display: inline-block; margin-top: 64px; }
+
+	.intro { padding-block: clamp(32px, 7vh, 72px) clamp(32px, 6vh, 56px); }
+	.where { margin: 0 0 14px; font-size: 15px; color: var(--muted); }
+	h1 {
+		max-width: 18ch;
+		margin: 0;
+		font: 500 clamp(40px, 7vw, 80px)/1 var(--display);
+		letter-spacing: -0.045em;
+		text-wrap: balance;
+	}
+	.lede {
+		max-width: 46ch;
+		margin: 28px 0 0;
+		font-size: clamp(18px, 1.6vw, 21px);
+		color: var(--muted);
+		text-wrap: pretty;
+	}
+
+	.cover {
+		width: 100%;
+		height: auto;
+		margin-bottom: clamp(48px, 9vh, 96px);
+		border-radius: 16px;
+		background: #efefea;
+	}
+
+	/* the Markdown body: a readable column, images a little wider */
+	.prose {
+		max-width: 68ch;
+		margin-inline: auto;
+		font-size: 18px;
+		line-height: 1.65;
+	}
+	.prose :global(h2) {
+		margin: 64px 0 16px;
+		font: 500 clamp(26px, 2.6vw, 32px)/1.15 var(--display);
+		letter-spacing: -0.02em;
+	}
+	.prose :global(h3) {
+		margin: 40px 0 10px;
+		font: 500 21px/1.25 var(--display);
+		letter-spacing: -0.015em;
+	}
+	.prose :global(p),
+	.prose :global(ul) { margin: 0 0 20px; }
+	.prose :global(ul) { padding-left: 1.2em; }
+	.prose :global(li) { margin-bottom: 8px; }
+	.prose :global(li::marker) { color: var(--muted); }
+	.prose :global(a) { text-decoration-color: var(--line); text-underline-offset: 4px; }
+	.prose :global(a:hover) { text-decoration-color: var(--accent-a); }
+	.prose :global(img) {
+		width: min(100vw - 2 * var(--gutter), 112%);
+		max-width: none;
+		height: auto;
+		margin: 40px 0;
+		margin-left: 50%;
+		translate: -50%;
+		border-radius: 12px;
+		border: 1px solid var(--line);
+	}
+	.prose :global(p:has(> img)) { margin: 0; }
+</style>

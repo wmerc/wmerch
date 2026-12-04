@@ -1,9 +1,9 @@
 ---
 // Ongoing work at Amazon: described in words only, no screens.
 // Copy is limited to what Will has told me; everything else waits on his notes.
-import NextLayout from '../../../layouts/NextLayout.astro';
-import LaceMark from '../../../components/next/LaceMark.astro';
-import { contact } from '../../../data/next';
+import Layout from '../../layouts/Layout.astro';
+import LaceMark from '../../components/site/LaceMark.astro';
+import { contact } from '../../data/site';
 
 const focus = [
 	{
@@ -21,13 +21,11 @@ const focus = [
 ];
 ---
 
-<NextLayout
+<Layout
 	title="Supply Chain Services at Amazon, Will Merchan"
 	description="Will Merchan's current work as a product designer on Amazon Supply Chain Services."
 >
 	<main class="case wrap">
-		<a class="back" href="/next#work">All work</a>
-
 		<header class="intro">
 			<p class="where">Amazon · Now</p>
 			<h1>Supply Chain Services</h1>
@@ -58,17 +56,11 @@ const focus = [
 			</div>
 		</aside>
 	</main>
-</NextLayout>
+</Layout>
 
 <style>
 	.case { padding-block: clamp(24px, 6vh, 64px) 96px; }
 
-	.back {
-		font-size: 15px;
-		color: var(--muted);
-		text-decoration: none;
-	}
-	.back:hover { color: var(--ink); }
 
 	.intro { padding-block: clamp(32px, 7vh, 72px) clamp(40px, 8vh, 88px); }
 	.where { margin: 0 0 14px; font-size: 15px; color: var(--muted); }

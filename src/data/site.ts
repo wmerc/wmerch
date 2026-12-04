@@ -1,4 +1,4 @@
-// Content for the /next prototype.
+// Site content: work, Playground, contact, Guaraní strings.
 
 // Guaraní used on the site, kept in one place so Will (and family) can check it.
 // TODO(Will): verify every word here before launch.
@@ -34,7 +34,7 @@ export const work: Work[] = [
 		title: 'Supply Chain Services',
 		summary: 'Launching a new logistics product: information architecture, research into how customers picture their supply chain, and go-to-market features.',
 		years: 'Now',
-		href: '/next/work/amazon', // ongoing work: described in words, no screens
+		href: '/work/amazon', // ongoing work: described in words, no screens
 	},
 	{
 		id: 'new-visions',

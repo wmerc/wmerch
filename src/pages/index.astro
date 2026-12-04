@@ -1,267 +1,388 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import ShaderBackground from "../components/ShaderBackground.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
-import GoogleAnalytics from "../components/GoogleAnalytics.astro";
+// Home: a plain, work-first hero. The ñandutí is brand texture
+// (mark, background, experiment thumbnails), not the hero's subject.
+import Layout from '../layouts/Layout.astro';
+import LaceMark from '../components/site/LaceMark.astro';
+import HeroDye from '../components/site/HeroDye.svelte';
+import { gn, work, experiments } from '../data/site';
+
+const external = (href: string) => /^https?:\/\//.test(href);
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-    <GoogleAnalytics id="G-H58VPTB7C0" />
-  </head>
-  <body>
-    <Header />
+<Layout>
+		<main>
+			<section class="hero-band">
+				<div class="bg-art"><HeroDye client:load /></div>
+				<div class="hero wrap">
+					<div class="hero-text">
+						<p class="greet"><span lang="gn">{gn.hello}</span>! I'm Will.</p>
+						<h1>Endlessly curious about the people I&nbsp;design for, and the tools I&nbsp;build with.</h1>
+						<p class="lede">
+							Product designer at Amazon, on Supply Chain Services. Over a decade designing for logistics,
+							public schools, climate tech and AI support tools, usually right alongside engineering. On the
+							side I build small things with AI.
+						</p>
+					</div>
+				</div>
+			</section>
 
-    <section class="hero">
-      <ShaderBackground />
-      <div class="hero-inner">
-        <div class="hero-text">
-          <p class="eyebrow">Product Designer · 10+ years</p>
-          <h1>I turn complex problems into products people enjoy using.</h1>
-          <p class="lede">
-            For over a decade I've worked across education, climate, and AI,
-            turning hard problems into software people find easy to use.
-          </p>
-          <div class="cta-row">
-            <a class="btn btn-primary" href="/work">View work</a>
-            <a class="btn btn-ghost" href="mailto:willmerchan@gmail.com"
-              >Get in touch</a
-            >
-          </div>
-        </div>
+			<section id="work" class="work wrap" aria-labelledby="work-h">
+				<h2 id="work-h" class="section-title">Work</h2>
+				<div class="work-grid">
+					<ol class="rows" role="list">
+						{
+							work.map((w) => (
+								<li>
+									<a class="row" href={w.href} data-id={w.id}>
+										<span class="years">{w.years}</span>
+										<span class="row-main">
+											<span class="company">
+												{w.company}
+												{w.locked && <span class="lock">Password protected</span>}
+											</span>
+											<span class="title">{w.title}</span>
+											<span class="summary">{w.summary}</span>
+											<span class="thumb" aria-hidden="true">
+												{w.image ? (
+													<img src={w.image} alt="" loading="lazy" />
+												) : (
+													<span class="thumb-sealed lace-host">
+														<span class="thumb-lace"><LaceMark seed={w.id} rings={6} /></span>
+														Screens shared on request
+													</span>
+												)}
+											</span>
+										</span>
+									</a>
+								</li>
+							))
+						}
+					</ol>
+					<div class="preview" aria-hidden="true" data-active={work[0].id}>
+						{
+							work.map((w) => (
+								<div class="shot" data-id={w.id}>
+									{w.image ? (
+										<img src={w.image} alt="" loading="lazy" />
+									) : (
+										<div class="sealed lace-host">
+											<div class="sealed-lace"><LaceMark seed={w.id} rings={6} /></div>
+											<p>Screens shared on request</p>
+										</div>
+									)}
+								</div>
+							))
+						}
+					</div>
+				</div>
+			</section>
 
-        <div class="deck" aria-label="A preview of selected work">
-          <div class="card c1">
-            <img src="/assets/work-cover-nv.jpg" alt="New Visions for Public Schools" />
-          </div>
-          <div class="card c2">
-            <img src="/assets/work-cover-upstream.jpg" alt="Upstream Tech" />
-          </div>
-          <div class="card c3">
-            <img src="/assets/work-cover-sage.jpg" alt="SageAI" />
-          </div>
-          <div class="card c4">
-            <img src="/assets/work-cover-questex.jpg" alt="Questex" />
-          </div>
-        </div>
-      </div>
-    </section>
+			<section id="playground" class="play wrap" aria-labelledby="play-h">
+				<div class="section-head">
+					<h2 id="play-h" class="section-title">Playground</h2>
+					<p>Small things I've built, mostly with AI.</p>
+				</div>
+				<ul class="tiles" role="list">
+					{
+						experiments.map((x) => (
+							<li>
+								<a class="tile lace-host" href={x.href} {...(external(x.href) && { target: '_blank', rel: 'noopener' })}>
+									<span class:list={['tile-media', x.image && 'has-shot']}>
+										{x.image && <img src={x.image} alt="" loading="lazy" />}
+										<span class="tile-lace"><LaceMark seed={x.name} rings={5} /></span>
+									</span>
+									<span class="tile-name">{x.name}</span>
+									<span class="tile-tag">{x.tagline}</span>
+								</a>
+							</li>
+						))
+					}
+					<li>
+						<div class="tile tile-soon">
+							<span class="tile-media">
+								<span class="tile-lace"><LaceMark seed="more soon" rings={1} /></span>
+							</span>
+							<span class="tile-name">More soon</span>
+							<span class="tile-tag">The next one is in progress.</span>
+						</div>
+					</li>
+				</ul>
+			</section>
 
-    <main class="home">
-      <section class="about">
-        <h2>Hey there!</h2>
-        <p>
-          I'm Will, a product designer with over a decade of experience. I'm at
-          my best when I can take a messy, complicated problem and turn it into
-          something clear and easy to use.
-        </p>
-        <p>
-          I've worked across a range of industries, from education to climate to
-          AI, which has given me a broad view of how good products come
-          together. What I care about most is figuring out what people actually
-          need, then designing around it.
-        </p>
-      </section>
-    </main>
-    <Footer />
+			<section id="about" class="about wrap" aria-labelledby="about-h">
+				<h2 id="about-h" class="section-title">About</h2>
+				<div class="about-copy">
+					<p>
+						I've been designing software for over a decade. Most of it has been for people who work with a lot
+						of data: teachers in New York City public schools, land managers using satellite imagery, customer
+						support teams using AI, and now logistics at Amazon.
+					</p>
+					<p>
+						I usually start by talking to the people who'll use the product. From there I test ideas early with
+						prototypes I build with AI, and work alongside engineers and product partners, checking back with
+						users as we go.
+					</p>
+				</div>
+			</section>
+		</main>
 
-    <style>
-      /* Hero (full-bleed shader backdrop) */
-      .hero {
-        position: relative;
-        overflow: hidden;
-        border-bottom: 1px solid var(--line);
-      }
-      .hero::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        background: linear-gradient(
-          90deg,
-          rgba(var(--paper-rgb), 0.62),
-          rgba(var(--paper-rgb), 0.12) 55%,
-          rgba(var(--paper-rgb), 0) 100%
-        );
-      }
-      .hero-inner {
-        position: relative;
-        z-index: 2;
-        max-width: var(--page-max);
-        margin: 0 auto;
-        padding: clamp(3rem, 7vw, 6rem) var(--gutter);
-        display: grid;
-        grid-template-columns: 1.05fr 0.95fr;
-        gap: var(--space-6);
-        align-items: center;
-      }
-      .eyebrow {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin: 0 0 1.25rem;
-      }
-      .hero-text h1 {
-        font-size: clamp(2.2rem, 4vw, 3.6rem);
-        line-height: 1.05;
-        letter-spacing: -0.02em;
-        max-width: 15ch;
-        margin: 0 0 1.5rem;
-      }
-      .lede {
-        font-size: clamp(1.05rem, 1.4vw, 1.2rem);
-        line-height: 1.6;
-        color: var(--ink-soft);
-        max-width: 34rem;
-        margin: 0 0 2rem;
-      }
-      .cta-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-      }
-      .btn {
-        display: inline-block;
-        padding: 0.72rem 1.4rem;
-        border-radius: 8px;
-        font-size: 0.95rem;
-        font-weight: 500;
-        text-decoration: none;
-        transition:
-          background 0.2s ease,
-          border-color 0.2s ease,
-          color 0.2s ease;
-      }
-      .btn-primary {
-        background: var(--accent);
-        color: var(--on-accent);
-        border: 1px solid var(--accent);
-      }
-      .btn-primary:hover {
-        background: var(--accent-ink);
-        border-color: var(--accent-ink);
-        color: var(--on-accent);
-      }
-      .btn-ghost {
-        color: var(--accent-ink);
-        border: 1px solid var(--line);
-        background: color-mix(in srgb, var(--surface) 55%, transparent);
-      }
-      .btn-ghost:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      .btn:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: 3px;
-      }
+		<script>
+			// work preview follows the row you're on
+			const preview = document.querySelector<HTMLElement>('.preview');
+			document.querySelectorAll<HTMLElement>('.row').forEach((row) => {
+				const show = () => preview && (preview.dataset.active = row.dataset.id);
+				row.addEventListener('pointerenter', show);
+				row.addEventListener('focus', show);
+			});
+		</script>
+</Layout>
 
-      /* Fanned work-card deck (decorative preview) */
-      .deck {
-        position: relative;
-        min-height: 460px;
-        justify-self: center;
-        width: 100%;
-      }
-      .card {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: min(360px, 82%);
-        border-radius: 14px;
-        overflow: hidden;
-        background: var(--surface);
-        border: 1px solid var(--line);
-        box-shadow: 0 12px 34px rgba(28, 30, 27, 0.15);
-        transform: translate(-50%, -50%) translateX(var(--x)) translateY(var(--y))
-          rotate(var(--r));
-        transition:
-          transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
-          box-shadow 0.4s ease;
-      }
-      .card img {
-        display: block;
-        width: 100%;
-        aspect-ratio: 3 / 2;
-        object-fit: cover;
-      }
-      .c1 {
-        --r: -8deg;
-        --x: -116px;
-        --y: 18px;
-        z-index: 4;
-      }
-      .c2 {
-        --r: -3deg;
-        --x: -40px;
-        --y: -4px;
-        z-index: 3;
-      }
-      .c3 {
-        --r: 4deg;
-        --x: 40px;
-        --y: 2px;
-        z-index: 2;
-      }
-      .c4 {
-        --r: 9deg;
-        --x: 116px;
-        --y: 20px;
-        z-index: 1;
-      }
-      /* Subtle in-place lift on hover — a preview cue, not navigation. */
-      .card:hover {
-        transform: translate(-50%, -50%) translateX(var(--x))
-          translateY(calc(var(--y) - 12px)) rotate(var(--r)) scale(1.015);
-        box-shadow: 0 18px 42px rgba(28, 30, 27, 0.2);
-      }
+<style>
+	/* ---- shared ---- */
+	.section-title {
+		margin: 0 0 32px;
+		font: 500 clamp(28px, 3vw, 36px)/1.1 var(--display);
+		letter-spacing: -0.025em;
+	}
 
-      /* Home container for sections below the hero */
-      .home {
-        width: var(--page-max);
-        max-width: calc(100% - 2 * var(--gutter));
-        margin: var(--space-7) auto;
-      }
-      .about {
-        max-width: var(--measure);
-      }
+	/* ---- hero ---- */
+	.hero-band {
+		position: relative;
+		overflow: hidden;
+	}
+	.bg-art {
+		/* brand texture: a large, quiet lace cropped by the right edge */
+		position: absolute;
+		top: 50%;
+		right: max(-30vw, -420px);
+		width: min(70vw, 980px);
+		translate: 0 -50%;
+		pointer-events: none;
+		/* fade out before the band's edges so it never ends on a hard line */
+		mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+	}
+	.hero {
+		position: relative;
+		padding-block: clamp(40px, 9vh, 112px) clamp(40px, 7vh, 80px);
+	}
+	.greet { margin: 0 0 18px; font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); }
+	.greet span { color: var(--ink); }
+	h1 {
+		max-width: 17ch;
+		margin: 0;
+		font: 500 clamp(40px, 7vw, 80px)/1 var(--display);
+		letter-spacing: -0.045em;
+		text-wrap: balance;
+	}
+	.lede {
+		max-width: 52ch;
+		margin: 32px 0 0;
+		font-size: clamp(18px, 1.6vw, 21px);
+		color: var(--muted);
+		text-wrap: pretty;
+	}
 
-      @media (max-width: 820px) {
-        .hero-inner {
-          grid-template-columns: 1fr;
-          gap: var(--space-5);
-        }
-        .deck {
-          position: relative;
-          min-height: 0;
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: var(--space-3);
-        }
-        .card {
-          position: relative;
-          top: auto;
-          left: auto;
-          width: 100%;
-          transform: none;
-          box-shadow: 0 1px 4px rgba(28, 30, 27, 0.08);
-        }
-        .card:hover {
-          transform: translateY(-4px);
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .card {
-          transition: none;
-        }
-      }
-    </style>
-  </body>
-</html>
+
+	/* ---- work ---- */
+	.work { padding-block: 24px 72px; }
+	.work-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		gap: clamp(32px, 5vw, 72px);
+		align-items: start;
+	}
+	.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+	.row {
+		position: relative;
+		display: grid;
+		grid-template-columns: 76px minmax(0, 1fr);
+		gap: 16px;
+		padding: 26px 0;
+		text-decoration: none;
+		border-bottom: 1px solid var(--line);
+	}
+	.years { padding-top: 6px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+	.row-main { display: grid; gap: 4px; }
+	.company { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+	.lock {
+		padding: 1px 8px;
+		border: 1px solid var(--line);
+		border-radius: 99px;
+		font-size: 12.5px;
+	}
+	.title {
+		font: 500 clamp(24px, 2.4vw, 30px)/1.15 var(--display);
+		letter-spacing: -0.02em;
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-decoration-thickness: 1.5px;
+		text-underline-offset: 5px;
+		transition: text-decoration-color 0.2s;
+	}
+	.summary { max-width: 52ch; color: var(--muted); font-size: 15.5px; }
+	.row:hover .title,
+	.row:focus-visible .title { text-decoration-color: var(--accent-a); }
+
+	.preview {
+		position: sticky;
+		top: 32px;
+		aspect-ratio: 4 / 3;
+		border-radius: 14px;
+		overflow: hidden;
+		background: #ececE6;
+	}
+	.shot {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transform: scale(1.03);
+		transition: opacity 0.45s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+	.shot img { width: 100%; height: 100%; object-fit: cover; }
+	.preview[data-active='amazon'] .shot[data-id='amazon'],
+	.preview[data-active='new-visions'] .shot[data-id='new-visions'],
+	.preview[data-active='upstream'] .shot[data-id='upstream'],
+	.preview[data-active='sage'] .shot[data-id='sage'],
+	.preview[data-active='questex'] .shot[data-id='questex'] {
+		opacity: 1;
+		transform: none;
+	}
+	.sealed {
+		height: 100%;
+		display: grid;
+		place-content: center;
+		justify-items: center;
+		gap: 14px;
+	}
+	.sealed-lace { width: min(200px, 50%); }
+	.sealed p { margin: 0; font-size: 14px; color: var(--muted); }
+
+	/* ---- playground ---- */
+	.play { padding-block: 72px; }
+	.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px; margin-bottom: 40px; }
+	.section-head .section-title { margin: 0; }
+	.section-head p { max-width: 40ch; margin: 0; color: var(--muted); }
+	.tiles {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		/* a handful of projects for now: three across, room for the screenshots */
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+		gap: 20px;
+	}
+	.tile {
+		position: relative;
+		display: grid;
+		align-content: start;
+		gap: 4px;
+		height: 100%;
+		padding: 12px 12px 24px;
+		border: 1px solid var(--line);
+		border-radius: 18px;
+		text-decoration: none;
+		background: #fbfbf9;
+	}
+	/* one frame for every project: its lace, and its screenshot underneath when there is one */
+	.tile-media {
+		position: relative;
+		display: grid;
+		place-items: center;
+		aspect-ratio: 16 / 10;
+		margin-bottom: 18px;
+		border-radius: 12px;
+		overflow: hidden;
+		background: #efefea;
+	}
+	.tile-media img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+	}
+	.tile-lace { position: relative; width: 38%; }
+
+	/* with a mouse: the lace shows first, then spins away on hover to reveal the screenshot */
+	@media (hover: hover) {
+		.has-shot img {
+			opacity: 0;
+			transform: scale(1.06);
+			transition: opacity 0.45s ease 0.1s, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+		}
+		.has-shot .tile-lace { transition: opacity 0.4s ease, transform 0.7s cubic-bezier(0.5, 0, 0.2, 1); }
+		.tile:is(:hover, :focus-visible) .has-shot img { opacity: 1; transform: none; }
+		.tile:is(:hover, :focus-visible) .has-shot .tile-lace { opacity: 0; transform: rotate(140deg) scale(1.25); }
+	}
+	/* on touch screens there's no hover, so show the screenshot outright */
+	@media (hover: none) {
+		.has-shot .tile-lace { display: none; }
+	}
+	/* an unfinished tile: dashed edge, a lace with only its first ring woven */
+	.tile-soon { border-style: dashed; background: transparent; }
+	.tile-soon .tile-media { background: transparent; }
+	.tile-soon .tile-lace { opacity: 0.55; }
+	.tile-name,
+	.tile-tag { padding-inline: 10px; }
+	.tile-name { font: 500 22px/1.2 var(--display); letter-spacing: -0.015em; }
+	.tile-tag { font-size: 16px; color: var(--muted); }
+
+	/* ---- about ---- */
+	.about {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+		gap: 32px;
+		padding-block: 72px 96px;
+	}
+	.about-copy p { margin: 0 0 18px; max-width: 36em; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; }
+
+	/* ---- small screens ---- */
+	.thumb { display: none; }
+
+	@media (max-width: 860px) {
+		/* the lace becomes a dome peeking up under the text; a tap plucks it */
+		.hero { padding-bottom: min(62vw, 420px); }
+		.bg-art {
+			top: auto;
+			bottom: 0;
+			right: auto;
+			left: 50%;
+			width: min(120vw, 820px);
+			translate: -50% 50%;
+			/* fade out before the band ends, as well as at the rim */
+			mask-image: radial-gradient(closest-side, #000 55%, transparent 100%), linear-gradient(#000 25%, transparent 48%);
+			mask-composite: intersect;
+		}
+		.work-grid { grid-template-columns: 1fr; }
+		.preview { display: none; }
+		.thumb {
+			display: block;
+			margin-top: 14px;
+			aspect-ratio: 16 / 10;
+			border-radius: 10px;
+			overflow: hidden;
+			background: #ececE6;
+		}
+		.thumb img { width: 100%; height: 100%; object-fit: cover; }
+		.thumb-sealed {
+			height: 100%;
+			display: grid;
+			place-content: center;
+			justify-items: center;
+			gap: 10px;
+			font-size: 13px;
+			color: var(--muted);
+		}
+		.thumb-lace { width: 96px; }
+		.about { grid-template-columns: 1fr; }
+	}
+	@media (max-width: 560px) {
+		.row { grid-template-columns: 1fr; gap: 6px; }
+		.years { grid-column: 1 / -1; padding: 0; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.title, .shot { transition: none; }
+		.has-shot img, .has-shot .tile-lace { transition: opacity 0.3s ease; transform: none !important; }
+	}
+</style>
